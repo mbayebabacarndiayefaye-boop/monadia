@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Monadia Transit | Professional Seafood Logistics</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f4f4f4; color: #333; }
+        
+        /* Logo design */
+        header { background: #1e3a5f; color: white; padding: 20px; display: flex; align-items: center; justify-content: center; gap: 15px; }
+        .brand-logo { font-size: 40px; border: 2px solid #2c97a8; padding: 5px 15px; border-radius: 10px; background: #ffffff; color: #1e3a5f; font-weight: bold; }
+        
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; padding: 20px; max-width: 1000px; margin: auto; }
+        .gallery img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+        .main-container { max-width: 900px; margin: auto; padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        .btn-order { background: #25d366; color: white; border: none; padding: 15px; width: 100%; font-weight: bold; cursor: pointer; border-radius: 5px; font-size: 1.1em; }
+        
+        #map { height: 300px; border-radius: 10px; border: 2px solid #1e3a5f; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand-logo">MT</div>
+    <div>
+        <h1 style="margin:0;">Monadia Transit</h1>
+        <p style="margin:0;">Premium Refrigerated Fish Transport</p>
+    </div>
+</header>
+
+<div class="gallery">
+    <img src="C:\Users\babac\Desktop\WhatsApp Image 2026-07-01 at 16.13.48.jpeg" alt="Fresh Fish">
+    <img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZnJ1aXQlMjBkZSUyMG1lciUyMGZyYWlzfGVufDB8fDB8fHww" alt="Seafood">
+    <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600" alt="Refrigerated Truck">
+    <!-- Image remplacée et corrigée pour une meilleure fiabilité -->
+    <img src="https://images.unsplash.com/photo-1563557908-b7787229f123?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8cG9pc3NvbiUyMGZyYWlzfGVufDB8fDB8fHww" alt="Fresh Fish" alt="Fresh Catch">
+</div>
+
+<div class="main-container">
+    <section class="card">
+        <h2>Place an Order</h2>
+        <form id="orderForm">
+            <label>Fish Variety:</label>
+            <select id="fishType">
+                <option>Thiof (Grouper)</option>
+                <option>Capitaine (Snapper)</option>
+                <option>Merou (Red Grouper)</option>
+            </select>
+            <label>Quantity (kg):</label>
+            <input type="number" id="quantity" placeholder="e.g. 50" required>
+            <label>Destination:</label>
+            <input type="text" id="destination" placeholder="e.g. Bamako" required>
+            
+            <button type="button" class="btn-order" onclick="sendToWhatsApp()">Confirm Order via WhatsApp</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Live Cargo Tracking</h2>
+        <div id="map"></div>
+    </section>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    var map = L.map('map').setView([14.7167, -17.4677], 6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+    L.marker([14.7167, -17.4677]).addTo(map).bindPopup("Truck #MT-01 Position");
+
+    function sendToWhatsApp() {
+        const fish = document.getElementById('fishType').value;
+        const qty = document.getElementById('quantity').value;
+        const dest = document.getElementById('destination').value;
+        const message = `Hello, I would like to place a new order:%0A- Fish: ${fish}%0A- Quantity: ${qty} kg%0A- Destination: ${dest}`;
+        window.open(`https://wa.me/221781325698?text=${message}`, '_blank');
+    }
+</script>
+</body>
+</html>
